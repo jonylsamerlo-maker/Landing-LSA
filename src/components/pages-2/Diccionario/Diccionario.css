@@ -1,0 +1,53 @@
+.diccionario-page {
+
+  padding: 80px 20px;
+
+  text-align: center;
+}
+
+.diccionario-page h1 {
+
+  font-size: 3rem;
+
+  color: #1e88e5;
+
+  margin-bottom: 20px;
+}
+
+.diccionario-page p {
+
+  color: #555;
+
+  margin-bottom: 50px;
+}
+
+/* MAPA */
+
+.mapa-wrapper {
+
+  width: 100%;
+
+  max-width: 700px;
+
+  margin: 0 auto;
+}
+
+.mapa-svg {
+
+  width: 100%;
+
+  height: auto;
+}
+
+.mapa-svg #label_points circle {
+
+  r: 14px;
+
+  fill: transparent;
+
+  stroke: none;
+
+  cursor: pointer;
+
+  pointer-events: all;
+}
