@@ -4,6 +4,9 @@ import './Diccionario.css';
 
 const MAPA_ARGENTINA_SVG = mapaArgentinaSvg.replace(/<\?xml[^>]*>\s*/, '');
 
+const optimizarVideoCloudinary = (url) =>
+  url.replace('/video/upload/', '/video/upload/q_auto:eco,vc_auto,w_480/');
+
 const VIDEOS_PROVINCIAS = {
   ARE: { nombre: "Entre Ríos", video: "https://res.cloudinary.com/dazrigpz7/video/upload/v1779385373/ENTRE-RIOS_ozbllx.mp4" },
   ARH: { nombre: "Chaco", video: "https://res.cloudinary.com/dazrigpz7/video/upload/v1779385702/CHACO_br1zue.mp4" },
@@ -78,11 +81,11 @@ function Diccionario() {
             {provinciaSeleccionada.video ? (
               <video 
                 key={provinciaSeleccionada.video} 
-                src={provinciaSeleccionada.video} 
+                src={optimizarVideoCloudinary(provinciaSeleccionada.video)}
                 controls 
-                autoPlay 
                 muted
                 playsInline
+                preload="metadata"
               />
             ) : (
               <p className="placeholder-texto" style={{ color: '#ff6b6b' }}>
