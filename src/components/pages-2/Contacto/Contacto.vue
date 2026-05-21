@@ -134,6 +134,21 @@ const handleSubmit = () => {
   enviado.value = false;
 
   window.setTimeout(() => {
+    const mensaje = [
+      `Hola, soy ${formulario.value.nombre}.`,
+      `Email: ${formulario.value.email}.`,
+      formulario.value.telefono
+        ? `Telefono: ${formulario.value.telefono}.`
+        : '',
+      formulario.value.mensaje
+    ].filter(Boolean).join('\n');
+
+    window.open(
+      `https://wa.me/5491139248986?text=${encodeURIComponent(mensaje)}`,
+      '_blank',
+      'noopener,noreferrer'
+    );
+
     enviando.value = false;
     enviado.value = true;
     formulario.value = {
@@ -290,7 +305,7 @@ const handleSubmit = () => {
           v-if="enviado"
           class="success-message"
         >
-          Mensaje preparado correctamente. Nos comunicaremos con vos a la brevedad.
+          Mensaje preparado correctamente en WhatsApp.
         </p>
       </Transition>
     </form>

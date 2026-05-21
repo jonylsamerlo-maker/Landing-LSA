@@ -17,6 +17,13 @@
   object-fit: contain;
 }
 
+.detail-page--empty p {
+  margin: 0 auto 24px;
+  max-width: 520px;
+  color: #52606d;
+  line-height: 1.5;
+}
+
 .detail-page__back {
   color: #007bff;
   font-weight: 700;

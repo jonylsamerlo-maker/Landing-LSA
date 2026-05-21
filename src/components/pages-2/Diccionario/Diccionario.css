@@ -1,53 +1,134 @@
 .diccionario-page {
-
-  padding: 80px 20px;
-
-  text-align: center;
-}
-
-.diccionario-page h1 {
-
-  font-size: 3rem;
-
-  color: #1e88e5;
-
-  margin-bottom: 20px;
-}
-
-.diccionario-page p {
-
-  color: #555;
-
-  margin-bottom: 50px;
-}
-
-/* MAPA */
-
-.mapa-wrapper {
-
-  width: 100%;
-
-  max-width: 700px;
-
+  padding: 60px 40px;
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  justify-content: center;
+  max-width: 1400px;
   margin: 0 auto;
 }
 
-.mapa-svg {
-
-  width: 100%;
-
-  height: auto;
+/* COLUMNA IZQUIERDA: TEXTOS Y MAPA */
+.mapa-seccion {
+  flex: 1;
+  max-width: 650px;
+  text-align: left; /* Queda más pro alineado a la izquierda en dos columnas */
 }
 
-.mapa-svg #label_points circle {
+.diccionario-page h1 {
+  font-size: 2.8rem;
+  color: #1e88e5;
+  margin-bottom: 10px;
+}
 
-  r: 14px;
+.diccionario-page p {
+  color: #666;
+  margin-bottom: 30px;
+  font-size: 1.1rem;
+}
 
-  fill: transparent;
+.mapa-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: rgba(255, 255, 255, 0.4);
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
 
-  stroke: none;
+.mapa-wrapper svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 
+/* Efecto hover en las provincias para que cambien de color al pasar el mouse */
+.mapa-wrapper #features path {
+  fill: #6f9c76;
+  transition: fill 0.2s ease;
   cursor: pointer;
+}
 
+.mapa-wrapper #features path:hover {
+  fill: #4caf50 !important; /* Color verde destacado al pasar el mouse */
+}
+
+/* CÍRCULOS INVISIBLES BOTÓN (Tu gran lógica mantenida) */
+.mapa-wrapper #points {
+  display: none;
+}
+
+.mapa-wrapper #label_points circle {
+  r: 14px;
+  fill: #1e88e5;
+  fill-opacity: 0.78;
+  stroke: white;
+  stroke-width: 4px;
+  cursor: pointer;
   pointer-events: all;
+  transition:
+    fill 0.2s ease,
+    r 0.2s ease,
+    transform 0.2s ease;
+}
+
+.mapa-wrapper #label_points circle:hover {
+  r: 20px;
+  fill: #c2410c;
+}
+
+/* COLUMNA DERECHA: REPRODUCTOR GLASSMORPHISM */
+.reproductor-seccion {
+  flex: 1;
+  max-width: 550px;
+  min-height: 500px;
+  margin-top: 100px; /* Para alinearlo a la altura del mapa */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+  
+  /* ESTILO GLASSMORPHISM */
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
+.reproductor-seccion h2 {
+  color: #1e88e5;
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+}
+
+.reproductor-seccion video {
+  width: 100%;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.placeholder-texto {
+  font-size: 1.2rem;
+  color: #555;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* RESPONSIVE: Si la pantalla es chica, se pone uno abajo del otro */
+@media (max-width: 992px) {
+  .diccionario-page {
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+  }
+  .reproductor-seccion {
+    margin-top: 20px;
+    width: 100%;
+    min-height: auto;
+  }
 }

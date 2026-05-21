@@ -8,8 +8,14 @@ function DetallePage({ servicios }) {
 
   if (!servicio) {
     return (
-      <main className="page detail-page">
-        <h1>Cargando...</h1>
+      <main className="page detail-page detail-page--empty">
+        <h1>Servicio no encontrado</h1>
+        <p>
+          El servicio que buscás no está disponible o cambió de ubicación.
+        </p>
+        <Link className="detail-page__back" to="/">
+          Volver al inicio
+        </Link>
       </main>
     );
   }
